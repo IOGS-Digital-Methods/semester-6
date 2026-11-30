@@ -76,7 +76,7 @@ Semestre 6
 
 \vfill
 
-\textit{Ce sujet est disponible au format électronique sur le site du LEnsE - https://lense.institutoptique.fr/ dans la rubrique Année / Première Année / Interfaçage Numérique S6 / Bloc 1 Systèmes embarqués.}
+\textit{Ce sujet est disponible au format électronique sur le site du LEnsE - https://lense.institutoptique.fr/ \qquad dans la rubrique} \\ \textsc{Année / Première Année / Interfaçage Numérique S6 / Bloc 1 Systèmes embarqués}
 
 \vspace{0.6cm}
 
@@ -165,23 +165,12 @@ Vous aurez à votre disposition une \textbf{maquette} basée sur un robot Joy-It
 
 \medskip
 
-\noindent \rule{\linewidth}{1pt}
-
-Un exemple de base (en version archivée et pré-compilée) est disponible au téléchargement ici : 
-
-\href{https://lense.institutoptique.fr/ressources/mbed/hello-L476RG_pre.zip}{https://lense.institutoptique.fr/ressources/mbed/hello-L476RG\_pre.zip}
-
-\noindent \rule{\linewidth}{1pt}
-
-\textit{Afin de faciliter la réutilisation des codes, il pourra être intéressant de définir des fonctions pour le pilotage des différents éléments.}
 
 \newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%    Déroulement
 
 \section{Déroulement du bloc}
-
-\textit{La liste des étapes à suivre pour la réalisation du programme embarqué de la plateforme robotique est donnée à titre indicatif. L'ordre et le choix des différentes étapes sont laissés à l'appréciation des différents binômes.}
 
 \subsection{Séance 1 / MBED et Nucléo-STM32 (sans maquette !!)}
 
@@ -232,9 +221,21 @@ Vous devrez donc tout au long des séances de TP :
 
 \begin{itemize}
 	\item Documenter les tests réalisés pour valider les fonctionnalités mise en oeuvre
-	\item Stocker les preuves pour revendiquer la montée en compétences (résultats, photos, vidéos...)
+	\item Stocker les preuves pour revendiquer la montée en compétences (protocoles de test, résultats, photos, vidéos...)
 \end{itemize}
 
+
+\section{Ressources}
+
+Un exemple de base (en version archivée et pré-compilée) est disponible au téléchargement ici : 
+
+\href{https://lense.institutoptique.fr/ressources/mbed/hello-L476RG_pre.zip}{https://lense.institutoptique.fr/ressources/mbed/hello-L476RG\_pre.zip}
+
+Ou sur le site du LEnsE, dans la rubrique \textsc{Année / Première Année / Interfaçage Numérique S6 / Bloc 1 Systèmes embarqués / Ressources}.	
+
+\noindent \rule{\linewidth}{1pt}
+
+\textit{Afin de faciliter la réutilisation des codes, il pourra être intéressant de définir des fonctions pour le pilotage des différents éléments.}
 
 \newpage
 \strut % empty page
@@ -274,7 +275,7 @@ Vous devrez donc tout au long des séances de TP :
 	\includegraphics[width=0.8\textwidth]{images/robot_maquette.png}
 \end{center}
 
-La maquette est basée sur une plateforme robotique \textbf{Joy-It} \textit{Joy-Car} (\href{https://joy-it.net/en/products/mb-joy-car}{joy-it.net/en/products/mb-joy-car}) constituée :
+La maquette est basée sur une plateforme robotique \textbf{Joy-It} \textit{Joy-Car} constituée :
 
 \begin{itemize}
 	\item de \textbf{deux moteurs à courant continu} indépendants, contrôlés par un driver de type L293DN - tension maximale $7\operatorname{V}$ associés à deux \textbf{encodeurs de position} ;
@@ -302,7 +303,7 @@ La plateforme robotique est utilisable dans deux configurations différentes :
 
 \subsubsection{Carte Nucléo}
 
-La carte Nucléo ainsi que la carte de commande (incluant les phares et les capteurs du robot) peut être \textbf{alimentée à l'aide du câble USB} (permettant également la programmation du microcontroleur embarqué sur la carte Nucléo).
+La carte Nucléo ainsi qu'une partie de la carte de commande (incluant les phares et les capteurs du robot) peuvent être \textbf{alimentée à l'aide du câble USB} (permettant également la programmation du microcontroleur embarqué sur la carte Nucléo).
 
 
 \noindent \rule{\linewidth}{1pt}
@@ -330,7 +331,7 @@ Le cavalier \textbf{JP5} de la carte Nucléo doit être positionné du côté \t
 
 \noindent \rule{\linewidth}{1pt}
 
-L'alimentation de cette partie se fait à l'aide du connecteur \textbf{J8}. La broche \textbf{VIN} correspond à la tension positive (comprise entre 5 et 7V) et l'autre broche est reliée à la masse du système.
+L'alimentation de cette partie se fait à l'aide du connecteur \textbf{J8}. La broche \textbf{VIN} correspond à la tension positive (comprise entre 6 et 7V) et l'autre broche est reliée à la masse du système.
 
 
 \noindent \rule{\linewidth}{1pt}
@@ -613,7 +614,9 @@ NON & OUI & NON & 70\% & 70\% \\
 
 \bigskip
 
-Afin d'optimiser la détection des différents cas sur les capteurs de ligne, vous pouvez vous inspirer du code \textsl{main\_10\_switch.cpp} et en particulier la fonction \textsl{test\_line()}.
+Afin d'optimiser la détection des différents cas sur les capteurs de ligne, vous pouvez vous inspirer du code \textsl{main\_10\_switch.cpp} et en particulier la fonction \textsl{test\_line()}. 
+
+Ce code est disponible dans la rubrique \textsc{Année / Première Année / Interfaçage Numérique S6 / Bloc 1 Systèmes embarqués / Robotique / Exemples de codes}
 
 \bigskip
 
@@ -684,11 +687,11 @@ Puis vous aurez un créneau de 10 min sur l'une des pistes pour valider votre ap
 
 \section{Etape 12 / Acquérir les signaux des codeurs}
 
-\Manip Faire un programme qui copie la sortie du codeur de la roue gauche sur une sortie numérique visualisable à l'oscilloscope.
+\Manip Faire un programme qui \textbf{copie la sortie du codeur de la roue gauche} sur une sortie numérique visualisable à l'oscilloscope.
 
 \textit{Prenez une sortie non utilisée par d'autres composants de la maquette ou une broche déjà utilisée par une LED (par exemple).}
 
-\Manip Visualiser ce signau lorsque vous faites tourner la roue gauche à la main.
+\Manip Visualiser ce signal lorsque vous faites tourner la roue gauche à la main.
 
 \Quest Que représentent-t-ils ? Comment peut-on s'en servir pour détecter la vitesse de rotation de la roue ? Sa position ? 
 
@@ -696,7 +699,7 @@ Puis vous aurez un créneau de 10 min sur l'une des pistes pour valider votre ap
 
 \noindent \rule{\linewidth}{1pt}
 
-\Manip Faire un programme qui détecte les fronts montants et descendants sur le codeur de la roue gauche et qui incrémente un compteur. Le programme devra se baser sur un système d'interruption. L'affichage des valeurs se fera sur la console série, depuis la fonction principale.
+\Manip Faire un programme qui détecte les \textbf{fronts montants et descendants} sur le codeur de la roue gauche et qui \textbf{incrémente un compteur}. Le programme devra se baser sur un système d'interruption. L'affichage des valeurs se fera sur la console série, depuis la fonction principale.
 
 \Quest Quel protocole de test proposeriez-vous pour valider votre programme ?
 
@@ -704,7 +707,7 @@ Puis vous aurez un créneau de 10 min sur l'une des pistes pour valider votre ap
 
 \noindent \rule{\linewidth}{1pt}
 
-\Manip Faire un programme qui affiche la valeur des compteurs des deux roues du robot. Ajouter les fonctions de commande de base du robot pour faire tourner les moteurs dans un sens ou dans un autre à une vitesse donnée.
+\Manip Faire un programme qui affiche la \textbf{valeur des compteurs des deux roues du robot}. Ajouter les fonctions de commande de base du robot pour faire tourner les moteurs dans un sens ou dans un autre à une vitesse donnée.
 
 \Manip Tester votre programme en faisant tourner les moteurs (dans le vide) pendant 1 à 10 secondes et en relevant la valeur des deux compteurs de position.
 
@@ -767,9 +770,15 @@ Ce compteur peut-être ensuite comparé à une consigne de position et produit u
 
 Ce signal d'erreur va permettre ensuite de générer la \textbf{consigne de tension} à appliquer au moteur (ici par l'intermédiaire d'un signal PWM) afin qu'il atteigne sa position.
 
+\medskip
+
+\noindent \rule{\linewidth}{1pt}
+
+Des \textbf{codes d'exemple} sont fournis pour l'ensemble de l'étape sur le site du LEnsE, dans la rubrique \textsc{Année / Première Année / Interfaçage Numérique S6 / Bloc 1 Systèmes embarqués / Robotique / Exemples de codes}. 
+
 \subsection{Compteur d'événements}
 
-On se propose d'étudier le code \textsl{main\_13\_count.cpp}.
+On se propose d'étudier le code \textsl{main\_13\_count.cpp}.	
 
 \Manip Tester le code sur la plateforme robot.
 
@@ -831,7 +840,7 @@ Un \textbf{émetteur} génère une \textbf{impulsion sonore brève} (à une fré
 
 \subsection{Travail à réaliser}
 
-On se propose de tester le code \textsl{dist\_us.cpp}. Ce fichier est disponible sur le site du LEnsE dans la rubrique \textit{Année / Première Année / Interfaçage Numérique S6 / Bloc 1 Systèmes embarqués / Robotique / Exemples MBED pour STM32}.
+On se propose de tester le code \textsl{dist\_us.cpp}. Ce fichier est disponible sur le site du LEnsE dans la rubrique \textsc{Année / Première Année / Interfaçage Numérique S6 / Bloc 1 Systèmes embarqués / Robotique / Exemples de codes}.
 
 \textbf{Attention} : le robot doit \textbf{être alimenté par un générateur extérieur} pour que le capteur à ultrasons soit opérationnel.
 
@@ -845,7 +854,7 @@ On se propose de tester le code \textsl{dist\_us.cpp}. Ce fichier est disponible
 %%%%%%%%%%%%%    Etape 15
 \section{Etape 15 / Contourner un obstacle}
 
-On souhaite à présent mettre en place une fonction de contournement d'un obstacle détecté par le capteur mis en \oe{}uvre précédemment.
+On souhaite à présent mettre en place une fonction de \textbf{contournement d'un obstacle} détecté par le capteur mis en \oe{}uvre précédemment.
 
 Pour cela, nous allons nous servir du système d'asservissement de position du robot mis en place dans l'étape 13.
 
@@ -1082,7 +1091,6 @@ Semestre 6
 \begin{itemize}
 	\item \hyperref[doc:robot_schematic]{Schéma de la carte du robot Joy-It Car}
 	\item \hyperref[doc:robot_pcb]{PCB de la carte du robot Joy-It Car}
-	\item \hyperref[doc:lang_C]{Notions de langage C/C++}
 \end{itemize}
 
 \vfill
