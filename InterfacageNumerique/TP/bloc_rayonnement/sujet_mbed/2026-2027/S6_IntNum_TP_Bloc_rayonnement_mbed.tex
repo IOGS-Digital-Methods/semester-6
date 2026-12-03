@@ -141,8 +141,8 @@ Semestre 6
 \begin{itemize}	
 	\item Développer, mettre en \oe{}uvre et valider une \textbf{solution informatique pour acquérir des données} selon un protocole établi
 	\item Mettre en \oe{}uvre un \textbf{protocole simple de communication} entre un ordinateur et un microcontrôleur pour transmettre des commandes et lire des données
-	\item Documenter un programme informatique
-	\item Etablir un \textbf{protocole de test}, réaliser les tests et rédiger une \textbf{analyse préliminaire des résultats}
+	\item Documenter un programme informatique 
+	\item Etablir un \textbf{protocole de test}, réaliser les tests et rédiger une \textbf{analyse préliminaire des résultats} (compétence C4)
 \end{itemize}
 
 \noindent \rule{\linewidth}{1pt}
@@ -197,6 +197,7 @@ Vous aurez à votre disposition une \textbf{maquette} permettant la mise en mouv
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%    DISC
 
+
 \section{DISC / Accumulation de preuves}
 
 Nous vous rappelons également que l'un des livrables final de ce module est un \textbf{Document Individuel de Suivi de Compétences} qui devra revendiquer votre progression dans l'acquisition des compétences suivantes :
@@ -206,15 +207,16 @@ Nous vous rappelons également que l'un des livrables final de ce module est un 
 	\item C7 – Travailler en équipe
 \end{itemize}
 
+\textit{Les modalités complètes sont sur le site du LEnsE.}
+
 \subsection{Travail à réaliser}
 
 Vous devrez donc tout au long des séances de TP : 
 
 \begin{itemize}
 	\item Documenter les tests réalisés pour valider les fonctionnalités mise en oeuvre
-	\item Stocker les preuves pour revendiquer la montée en compétences (résultats, photos, vidéos...)
+	\item Stocker les preuves pour revendiquer la montée en compétences (protocoles de test, résultats, photos, vidéos...)
 \end{itemize}
-
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -305,7 +307,7 @@ La tension minimale est de $5.5\operatorname{V}$
 %%%%%%%%%%%%%    Objectifs
 \section{Protocole de communication}
 
-Un \textbf{protocole de communication} est un ensemble de règles, de conventions et de formats définis pour permettre l'échange d'informations entre différents systèmes. Il détermine comment les données sont structurées, envoyées, reçues et interprétées par les parties communicantes.
+Un \textbf{protocole de communication} est un ensemble de règles, de conventions et de formats définis pour \textbf{permettre l'échange d'informations} entre différents systèmes. Il détermine comment les données sont structurées, envoyées, reçues et interprétées par les parties communicantes.
 
 Dans le cas de cette application, l'ordinateur, maitre de la communication, devra envoyer des commandes à la carte embarquée, qui devra les exécuter puis acquitter du bon déroulement de l'opération.
 
@@ -313,7 +315,6 @@ Dans le cas de cette application, l'ordinateur, maitre de la communication, devr
 % Diagramme
 \begin{center}
 \begin{tikzpicture}
-
 %% Locations
 \def\PCToMCU{++(6,0)}
 \def\MCUToPC{++(-6,0)}
@@ -345,6 +346,8 @@ Dans le cas de cette application, l'ordinateur, maitre de la communication, devr
 \draw[->, line width=0.8mm, >=latex] (EndProcess2.west) -- node[above] {\textsc{réponse}} (BeginProcess3.east);
 
 \end{tikzpicture}
+
+\textit{Principe d'échange de trames de commande et de réponse}
 \end{center}
 
 \medskip
@@ -359,6 +362,7 @@ Il est important lorsqu'on souhaite \textbf{construire un protocole de communica
 	\item coder l'envoi des commandes sur le PC (en Python par exemple)
 \end{itemize}
 
+
 \newpage
 \subsection{Choix du protocole de bas niveau}
 
@@ -367,18 +371,18 @@ Nous utiliserons dans le cas de notre application la \textbf{liaison Série} (ou
 Le protocole RS-232 est une \textbf{norme de communication série asynchrone} point à point qui permet de relier un équipement terminal de traitement de données (comme un ordinateur) à un équipement de terminaison de circuit de données (comme un instrument de mesure).
 
 \begin{center}
-	\includegraphics[width=0.7\textwidth]{./images/serial_link.png}
+	\includegraphics[width=0.8\textwidth]{./images/serial_link.png}
 \end{center}
 
 Il permet la communication entre deux noeuds d'un réseau, selon une trame structurée de la façon suivante : 1 bit de \textit{start}, 8 bits de données (en règle générale), 1 bit de parité optionnel (pair ou impair), 1 à 2 bits de stop.
 
 \begin{center}
-	\includegraphics[width=0.5\textwidth]{./images/serial_rs_232.png}
+	\includegraphics[width=0.7\textwidth]{./images/serial_rs_232.png}
 \end{center}
 
 \bigskip
 
-\textit{Nous utiliserons le logiciel \textbf{Tera Term} afin de pouvoir visualiser et transmettre des données au format RS-232 à la maquette.}
+\textit{Nous utiliserons le logiciel \textbf{Tera Term} afin de pouvoir visualiser et transmettre des données au format RS-232 à la maquette depuis l'ordinateur.}
 
 
 \newpage
@@ -394,7 +398,7 @@ Il permet la communication entre deux noeuds d'un réseau, selon une trame struc
 
 \subsection{A.1 / Protocole de bas niveau}
 
-Le protocole choisi est RS-232 (voir page précédente). Il permet d'envoyer un caractère ASCII à la fois.
+Le protocole choisi est RS-232 (voir page précédente). Il permet d'envoyer (ou de recevoir) un caractère ASCII à la fois.
 
 \medskip
 
@@ -436,7 +440,7 @@ Il est alors essentiel de mettre en place un \textbf{protocole de plus haut nive
 
 \medskip
 
-\textit{La \textbf{liste des commandes} utiles pour la maquette sont disponibles en annexe de ce document.}
+\textit{La \textbf{liste des commandes} utiles pour la maquette est disponible en annexe de ce document.}
 
 \subsubsection{Structure des trames}
 
@@ -499,7 +503,7 @@ Par exemple, on pourra se baser sur la structure suivante pour le cas d'une rép
 \end{tikzpicture}
 \end{center}
 
-\textit{Les arguments sont facultatifs, selon les commandes.}
+\textit{Les arguments sont facultatifs, selon les réponses.}
 
 
 \subsubsection{Travail à réaliser}
@@ -507,6 +511,8 @@ Par exemple, on pourra se baser sur la structure suivante pour le cas d'une rép
 \Quest Quelle est la suite de commandes à transmettre à la carte Nucléo pour permettre l'acquisition de données pour des angles allant de $-40^\circ{}$ à $+60^\circ{}$ par pas de $10^\circ{}$ et la récupération des données sur la liaison série ?
 
 \Quest Tracer le diagramme de séquence associé à ces échanges de commandes et de réponses entre le PC et la carte Nucléo.
+
+\Quest Les commandes A, B et C sont-elles interchangeables ? La commande S peut-elle toujours être exécutée ?
 
 \medskip
 
@@ -548,7 +554,7 @@ On propose de remplacer la console Série par un \textbf{script Python} contenu 
 
 \Manip Télécharger le fichier \textsl{test\_comm\_led.bin} (dans les ressources du TP sur le site du LEnsE). Copier-le dans la carte Nucléo de la maquette.
 
-\Manip Configurer la vitesse de transfert avec Tera Term à 115200 bauds.
+\Manip Configurer la vitesse de transfert avec Tera Term à \textbf{115200 bauds}.
 
 \medskip
 
@@ -580,13 +586,13 @@ On se propose d'étudier le cas des trames des commandes 'A' et 'D'.
 
 \noindent \rule{\linewidth}{1pt}
 
-Les données récupérées selon le protocole mentionné précédemment incluent les éléments structurants de ce dernier. Il serait intéressant de découper les chaines de caractères récupérées selon des caractères spécifiques.
+Les données récupérées selon le protocole mentionné précédemment incluent les éléments structurants de ce dernier. Il serait intéressant de \textbf{découper les chaines de caractères} récupérées selon des caractères spécifiques.
 
 On se propose d'étudier le script \textsl{split\_char.py}
 
 \Manip Télécharger ce fichier (dans les ressources du TP sur le site du LEnsE). Ouvrir le script dans un éditeur de texte. Exécuter ce script Python.
 
-\Quest A quoi sert la fonction \textsf{split()} ?
+\Quest A quoi sert la fonction \textsl{split()} ?
 
 \Manip Modifier ce script pour récupérer les 4 valeurs numériques dans des variables indépendantes.
 
@@ -682,16 +688,13 @@ Faire valider votre application par un$\cdot$e encadrant$\cdot$e.
 
 \subsection{LED de puissance}
 
-
-\noindent \rule{\linewidth}{1pt}
-
 {\Large Le courant maximal admissible par la LED de puissance est de \textbf{$200\operatorname{mA}$} !}
 
 \noindent \rule{\linewidth}{1pt}
 
 \medskip
 
-\textbf{\LARGE Protocole pour l'utilisation de la LED de puissance}
+\textbf{\Large Protocole pour l'utilisation de la LED de puissance}
 
 \medskip
 
@@ -699,7 +702,7 @@ On utilisera une \textbf{alimentation stabilisée} avec les réglages fins pour 
 
 \bigskip
 
-\begin{Large}
+\begin{large}
 
 \begin{enumerate}
 	\item Régler le courant maximal fourni par l'alimentation à \textbf{0 A}.
@@ -708,7 +711,7 @@ On utilisera une \textbf{alimentation stabilisée} avec les réglages fins pour 
 	\item Augmenter lentement le courant maximal (avec le potentiomètre fin) jusqu'à la valeur souhaitée.
 \end{enumerate}
 
-\end{Large}
+\end{large}
 
 
 \noindent \rule{\linewidth}{1pt}
@@ -719,9 +722,7 @@ On utilisera une \textbf{alimentation stabilisée} avec les réglages fins pour 
 
 \Manip Faire l'acquisition des valeurs d'intensité lumineuse pour des angles allant de $-90°$ à $+90°$ par pas de $10°$ et afficher les données reçues par liaison Série sur l'ordinateur pour des courants de $20\operatorname{mA}$, $50\operatorname{mA}$ et $100\operatorname{mA}$.
 
-\Quest Quel lien retrouve-t-on entre l'intensité maximale du flux lumineux et le courant injecté dans la LED ?
-
-\Quest Les diagrammes de rayonnement des autres LED sont-ils équivalents ?
+\Quest Quel lien retrouve-t-on entre l'intensité maximale du flux lumineux et le courant injecté dans la LED ? Les diagrammes de rayonnement des autres LED sont-ils équivalents ?
 
 
 

@@ -145,7 +145,7 @@ Semestre 6
 %%%%%%%%%%%%%    Objectifs
 \section{Objectifs de la séance}
 
-Cette première séance est consacrée à la découverte de la \textbf{programmation de systèmes embarqués} (ici des cartes \textbf{Nucléo} de \textit{STMicroelectronics}, basées sur des microcontroleurs \textit{STM32}) et la prise en main de l'interface de développement \textbf{Keil Studio Cloud} (et les bibliothèques MBED).
+Cette première séance est consacrée à la découverte de la \textbf{programmation de systèmes embarqués} (ici des cartes \textbf{Nucléo} de \textit{STMicroelectronics}, basées sur des microcontroleurs \textit{STM32}) et la prise en main de l'interface de développement \textbf{Keil $\mu$Vision} (et les bibliothèques MBED).
 
 
 	\begin{description}
@@ -191,7 +191,7 @@ Elles sont équipées d'un débogueur ST-LINK intégré, ce qui permet de progra
 
 \subsection{Projet de base}
 
-Un exemple de base (en version archivée et pré-compilée) est disponible au téléchargement ici : 
+Un exemple de base (en version archivée et pré-compilée) est disponible au téléchargement : 
 
 \href{https://lense.institutoptique.fr/ressources/mbed/hello-L476RG_pre.zip}{https://lense.institutoptique.fr/ressources/mbed/hello-L476RG\_pre.zip}
 
@@ -221,7 +221,7 @@ Avant de pouvoir programmer le microcontroleur présent sur les cartes Nucléo q
 \Manip Dans le répertoire décompressé, double-cliquer sur le fichier dont l'extension est \textbf{*.uvprojx}. Le logiciel \textit{Keil uVision} s'ouvre.
 
 \begin{center}
-	\includegraphics[width=0.5\textwidth]{images/uvision_interface.png}
+	\includegraphics[width=0.7\textwidth]{images/uvision_interface.png}
 \end{center}
 
 
@@ -255,13 +255,17 @@ int main()
 
 Le langage utilisé par l'environnement MBED est un langage proche du C++. Le programme ainsi écrit doit nécessairement \textbf{être compilé} avant de pouvoir \textbf{être téléversé} sur la carte où il sera ensuite \textbf{exécuté}.
 
+\bigskip
+
+\textit{Un document rassemblant les principales notions du langage C/C++ est disponible en annexe de ce document.}
+
 \newpage
 \subsection{Structure du code}
 
 Un programme embarqué est constitué de \textbf{deux étapes principales} : 
 
 \begin{itemize}
-	\item une \textbf{initialisation} : exécutée une fois à la mise sous tension de la carte ou lors de l'appui sur le bouton Reset.
+	\item une \textbf{initialisation} : exécutée une fois à la mise sous tension de la carte ou lors de l'appui sur le bouton \textit{Reset} (bouton noir sur la carte Nucléo).
 	\item une \textbf{boucle infinie} : exécutée de manière infinie. Cette boucle a pour principale mission, sur un système embarqué, de récupérer les valeurs des entrées, de calculer les valeurs des sorties et de mettre à jour les sorties.
 \end{itemize}
 
@@ -269,7 +273,7 @@ Un programme embarqué est constitué de \textbf{deux étapes principales} :
 	\includegraphics[width=0.5\textwidth]{images/arduino_program_structure.png}
 \end{center}
 
-\textit{D'autres étapes sont possibles lorsqu'on autorise le fonctionnement par interruption (voir dans la suite de ce document).}
+\textit{D'autres étapes sont possibles lorsqu'on autorise le fonctionnement par interruption (voir dans la suite de ce document) - ou }ISR / Interrupt Service Routine \textit{en anglais.}
 
 
 \subsection{Compilation}
@@ -325,14 +329,14 @@ Chacune de ces entrées-sorties portent un nom, au format \textsc{Px\_n}, où \t
 
 \subsection{Choix d'une broche}
 
-Toutes les broches peuvent être utilisées en \textbf{entrée} ou en \textbf{sortie} \textbf{numérique}, c'est à dire un type de signal qui ne peut prendre que \textbf{deux états} : haut ou bas (aussi appelés 1 ou 0, ou encore \textit{HIGH} et \textit{LOW} en Arduino). 
+Toutes les broches peuvent être utilisées en \textbf{entrée} ou en \textbf{sortie} \textbf{numérique}, c'est à dire un type de signal qui ne peut prendre que \textbf{deux états} : haut ou bas (aussi appelés 1 ou 0, ou encore \textit{HIGH} et \textit{LOW} en Arduino ou \textit{true} ou \textit{false} en C). 
 
 \textit{Certaines broches ont également d'autres fonctionnalités : entrées analogiques, sorties modulées PWM, communication série...}
 
 
 \subsection{Câblage d'une LED}
 
-Nous allons voir ici comment connecter une LED à la carte Nucléo sur la broche D10 par exemple de la carte (ou PB\_6 - port B, broche 6).
+Nous allons voir ici comment \textbf{connecter une LED} à la carte Nucléo sur la broche D10 par exemple de la carte (ou PB\_6 - port B, broche 6).
 
 Les schémas de câblage possibles sont les suivants :
 
@@ -355,13 +359,13 @@ $$R_{LED} > \frac{VDD - V_{F}}{I_{Fmax}}$$
 
 \subsubsection{Paramétrage}
 
-Pour \textbf{configurer une broche en sortie}, il faut ajouter l'instruction suivante \textbf{en dehors de toute fonction} (où \textsl{D10} est le nom d'une broche du composant) :
+Pour \textbf{configurer une broche en sortie}, il faut ajouter l'instruction suivante \textbf{en dehors de toute fonction} (où \textsl{PB\_6} est le nom d'une broche du composant) :
 
 \begin{lstlisting}
 DigitalOut led2(PB_6);
 \end{lstlisting}
 
-\textsl{led2} correspond au nom de la variable assignée à la broche \textsc{D10}.
+\textsl{led2} correspond au nom de la variable assignée à la broche \textsc{PB\_6 / D10}.
 
 \subsubsection{Utilisation}
 
@@ -387,7 +391,7 @@ led2 = 1;
 
 \subsection{Câblage d'un bouton-poussoir}
 
-Nous allons voir ici comment brancher un bouton-poussoir à la carte Nucléo sur la broche D7 par exemple de la carte (ou PA8 - port A, broche 8).
+Nous allons voir ici comment \textbf{brancher un bouton-poussoir} à la carte Nucléo sur la broche D7 par exemple de la carte (ou PA8 - port A, broche 8).
 
 Le schéma de câblage est le suivant :
 
@@ -397,7 +401,7 @@ Le schéma de câblage est le suivant :
 	Exemple de la broche D7 reliée à un bouton-poussoir (ou PA\_8 - port A, broche 8)
 \end{center}
 
-Avant de câbler la sortie du bouton-poussoir à l'entrée de la carte, vérifier que vous avez bien une tension de $0\operatorname{V}$ (lorsque le bouton-poussoir n'est pas activé) et une tension de $3.3\operatorname{V}$ (dans l'autre cas).
+\textit{On pourra utiliser la sortie $3.3\operatorname{V}$ et la référence \textit{GND} de la carte Nucléo pour alimenter le potentiomètre.}
 
 \subsection{Programme}
 
@@ -421,6 +425,8 @@ La variable \textsl{bpVal} peut valoir \textsc{1} ou \textsc{0} selon l'état du
 
 \subsection{Travail à réaliser}
 
+\Manip Câbler le bouton-poussoir. Vérifier que sur sa sortie on obtient bien des potentiels de 0 et de 3.3V \textbf{AVANT de le connecter à l'entrée} de la carte Nucléo.
+
 \Manip Créer un nouveau projet basé sur l'exemple \textbf{\textsl{hello-L476RG}}.
 
 \Manip Réaliser un programme qui permet d'allumer chacune des LEDs rouges précédentes à l'aide de deux bouton-poussoirs cablés sur les entrées D6 et D7 (un bouton-poussoir par LED).
@@ -441,7 +447,7 @@ Dans ce contexte, le programme principal exécute une boucle continue (fonction 
 	\includegraphics[width=0.8\textwidth]{images/gen_polling.png}
 \end{center}
 
-La \textbf{scrutation} ne permet pas de gérer d'un événement rapidement et monopolise le microcontrôleur pour vérifier constamment l'état des capteurs ou des périphériques.
+La \textbf{scrutation} ne permet pas de gérer un événement rapidement et monopolise le microcontrôleur pour vérifier constamment l'état des capteurs ou des périphériques.
 
 
 \subsection{Interruptions}
@@ -478,6 +484,8 @@ Il existe 2 modes possibles pour les interruptions sur des signaux externes (ent
 	\item \textbf{rise} - front montant d'un signal
 	\item \textbf{fall} - front descendant d'un signal
 \end{itemize}
+
+\textit{Les deux modes peuvent être utilisés en parallèle, pour produire des effets identiques ou différents.}
 
 \medskip
 
@@ -796,6 +804,8 @@ https://lense.institutoptique.fr/nucleo/
 \strut % empty page
 \titleformat{\section}
   {\null}{}{0pt}{}
+ 
+\pagestyle{empty}
   
   
 \includepdf[pages=1, landscape=true, pagecommand={\section{\texorpdfstring{\hspace{-1em}}{PCB Robot}}}\label{doc:nucleo_pins_476RG}]{NucleoL476RG_pinout.pdf}
