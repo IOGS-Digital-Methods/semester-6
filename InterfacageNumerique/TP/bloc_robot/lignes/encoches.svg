@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="420mm"
+   height="297mm"
+   viewBox="0 0 420 297"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="encoches.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.80000879"
+     inkscape:cx="863.11552"
+     inkscape:cy="311.87157"
+     inkscape:window-width="1600"
+     inkscape:window-height="837"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       id="rect1"
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.255891;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:0.760204"
+       d="M 71.370103,41.003083 V 60.747098 H 221.11393 v -6.868832 l -4.88911,1.979724 v -9.9658 l 4.88911,1.985926 v -6.875033 z" />
+    <path
+       id="rect1-1"
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.255891;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:0.760204"
+       d="m 227.83455,41.003083 v 6.678662 l -4.87722,-2.109432 v 10.595219 l 4.87722,-2.103231 v 6.682796 H 377.57838 V 41.003083 Z" />
+    <rect
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.110729;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:0.760204"
+       id="rect5"
+       width="4.8892713"
+       height="4.8892713"
+       x="53.414093"
+       y="41.003143" />
+    <rect
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.110729;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:0.760204"
+       id="rect5-9"
+       width="4.8892713"
+       height="4.8892713"
+       x="53.414093"
+       y="55.857986" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 53.414087,45.892419 4.89938,1.989878 -0.0101,5.99594 -4.88926,1.97975 z"
+       id="path5" />
+  </g>
+</svg>
