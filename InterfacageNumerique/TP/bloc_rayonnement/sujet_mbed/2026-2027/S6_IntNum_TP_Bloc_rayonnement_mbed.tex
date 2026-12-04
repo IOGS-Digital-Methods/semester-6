@@ -366,6 +366,99 @@ Il est important lorsqu'on souhaite \textbf{construire un protocole de communica
 
 
 \newpage
+
+
+% Diagramme
+\begin{center}
+\begin{tikzpicture}
+%% Locations
+\def\toRight{++(5,0)}
+\def\toLeft{++(-5,0)}
+\def\Lifeline{++(0,-10)}
+
+
+%% Lifelines
+\path (0,0)  node[draw] (client) {Clientèle}
+      \toRight node[draw] (service) {Service}
+      \toRight node[draw] (cuisine) {Cuisine}
+      \toRight node[draw] (caisse) {Caisse};
+\draw (client) -- \Lifeline (service) -- \Lifeline
+	(cuisine) -- \Lifeline (caisse) -- \Lifeline;
+
+%% Process 1
+\path (client)
+      ++(0,-0.5) node (BeginProcess1) {} node[below right] {}
+      ++(0,-0.75) node (EndProcess1)   {};
+\filldraw[fill=orange!80] (BeginProcess1.east) rectangle (EndProcess1.west);
+
+%% Process 2
+\path (service)
+      ++(0,-1.25) node (BeginProcess2) {} node[below right] {}
+      ++(0,-0.75) node (EndProcess2)   {};
+\filldraw[fill=orange!80] (BeginProcess2.west) rectangle (EndProcess2.east);
+
+%% Process 3
+\path (cuisine)
+      ++(0,-2) node (BeginProcess3) {} node[below right] {}
+      ++(0,-2) node (EndProcess3)   {};
+\filldraw[fill=orange!80] (BeginProcess3.east) rectangle (EndProcess3.west);
+
+%% Process 4
+\path (service)
+      ++(0,-4.0) node (BeginProcess4) {} node[below right] {}
+      ++(0,-0.75) node (EndProcess4)   {};
+\filldraw[fill=orange!80] (BeginProcess4.east) rectangle (EndProcess4.west);
+
+%% Process 5
+\path (cuisine)
+      ++(0,-4.75) node (BeginProcess5) {} node[below right] {}
+      ++(0,-0.75) node (EndProcess5)   {};
+\filldraw[fill=orange!80] (BeginProcess5.east) rectangle (EndProcess5.west);
+
+%% Process 6
+\path (service)
+      ++(0,-5.5) node (BeginProcess6) {} node[below right] {}
+      ++(0,-0.75) node (EndProcess6)   {};
+\filldraw[fill=orange!80] (BeginProcess6.east) rectangle (EndProcess6.west);
+
+%% Process 7
+\path (client)
+      ++(0,-6.25) node (BeginProcess7) {} node[below right] {}
+      ++(0,-2) node (EndProcess7)   {};
+\filldraw[fill=orange!80] (BeginProcess7.east) rectangle (EndProcess7.west);
+
+%% Process 8
+\path (caisse)
+      ++(0,-8.25) node (BeginProcess8) {} node[below right] {}
+      ++(0,-0.75) node (EndProcess8)   {};
+\filldraw[fill=orange!80] (BeginProcess8.east) rectangle (EndProcess8.west);
+
+% Calls
+\draw[->, line width=0.4mm, >=latex] (EndProcess1.east) -- node[above] {\textsc{Passe Commande}} (BeginProcess2.west);
+
+\draw[->, line width=0.4mm, >=latex] (EndProcess2.west) -- node[above] {\textsc{Transmet Commande}} (BeginProcess3.east);
+
+\draw[->, line width=0.4mm, >=latex] (EndProcess3.west) -- node[above] {\textsc{Appelle}} (BeginProcess4.east);
+
+\draw[->, line width=0.4mm, >=latex] (EndProcess4.west) -- node[above] {\textsc{Cherche Plat}} (BeginProcess5.east);
+
+\draw[->, line width=0.4mm, >=latex] (EndProcess5.west) -- node[above] {\textsc{Prend Plat}} (BeginProcess6.east);
+
+\draw[->, line width=0.4mm, >=latex] (EndProcess6.west) -- node[above] {\textsc{Donne Plat}} (BeginProcess7.east);
+
+\draw[->, line width=0.4mm, >=latex] (EndProcess7.west) -- node[above] {\textsc{Paie}} (BeginProcess8.east);
+
+\end{tikzpicture}
+
+\textit{Exemple de diagramme de séquence dans la restauration}
+\end{center}
+
+
+
+
+
+
+\newpage
 \subsection{Choix du protocole de bas niveau}
 
 Nous utiliserons dans le cas de notre application la \textbf{liaison Série} (ou RS232).
