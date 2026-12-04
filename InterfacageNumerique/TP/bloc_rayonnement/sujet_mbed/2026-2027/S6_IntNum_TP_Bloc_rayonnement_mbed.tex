@@ -26,7 +26,7 @@
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\documentclass[a4paper,11pt,titlepage]{article} % The default font size is 10pt; 11pt and 12pt are alternatives
+\documentclass[a4paper,12pt,titlepage]{article} % The default font size is 10pt; 11pt and 12pt are alternatives
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \usepackage{tp_villemejane_dys}
@@ -78,7 +78,7 @@ Semestre 6
 
 \vfill
 
-\textit{Ce sujet est disponible au format électronique sur le site du LEnsE - https://lense.institutoptique.fr/ dans la rubrique Année / Première Année / Interfaçage Numérique S6 / Bloc 3 – Interface d'acquisition de données.}
+\textit{Ce sujet est disponible au format électronique sur le site du LEnsE - https://lense.institutoptique.fr/ \qquad dans la rubrique} \\ \textsc{Année / Première Année / Interfaçage Numérique S6 / Bloc 3 – Interface d'acquisition de données.}
 
 \vspace{0.5cm}
 
@@ -134,7 +134,7 @@ Semestre 6
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%    A A V
 
-{\large À l'issue des séances de TP concernant le \textbf{bloc d'acquisition d'un diagramme de rayonnement}, les étudiant$\cdot$es seront capables de :}
+À l'issue des séances de TP concernant le \textbf{bloc d'acquisition d'un diagramme de \\ rayonnement}, les étudiant$\cdot$es seront capables de :
 
 \medskip
 
@@ -288,13 +288,15 @@ Les bornes notées \textbf{anode} et \textbf{cathode} permettent d'alimenter la 
 
 \noindent \rule{\linewidth}{1pt}
 
-{\Large La tension maximale admissible par le servomoteur est de $7\operatorname{V}$ !}
+{\large La tension maximale admissible par le servomoteur est de $7\operatorname{V}$ !}
 
 La tension minimale est de $5.5\operatorname{V}$
 
 \medskip
 
-{\Large Le courant maximal admissible par la LED de puissance est de $200\operatorname{mA}$ !}
+\noindent \rule{\linewidth}{1pt}
+
+{\large Le courant maximal admissible par la LED de puissance est de $200\operatorname{mA}$ !}
 
 \noindent \rule{\linewidth}{1pt}
 
@@ -394,7 +396,7 @@ Il permet la communication entre deux noeuds d'un réseau, selon une trame struc
 
 \medskip
 
-\textit{Elle est par la suite reconnue comme un périphérique de stockage USB, dans lequel vous pourrez \textbf{déplacer les fichiers binaires} à télécharger tout au long des différentes étapes.}
+\textit{Elle est par la suite reconnue comme un périphérique de stockage USB. Vous pourrez \textbf{déplacer les fichiers binaires} à télécharger tout au long des différentes étapes.}
 
 \subsection{A.1 / Protocole de bas niveau}
 
@@ -408,7 +410,7 @@ L'exemple, que nous allons étudier dans un premier temps, se base sur un protoc
 
 \medskip
 
-\Manip Lancer le logiciel \textbf{Tera Term}. Sélectionner, dans la partie \textbf{Série}, le port de communication correspondant à la carte Nucléo (STM32...).
+\Manip Lancer le logiciel \textbf{Tera Term}. Sélectionner, dans la partie \textbf{Série}, le port de \\ communication correspondant à la carte Nucléo (STM32...).
 
 \Manip Sur le logiciel \textbf{Tera Term} :
 
@@ -522,7 +524,7 @@ On se propose d'étudier le cas des trames des commandes 'A' et 'D'.
 
 \medskip
 
-\Manip Lancer le logiciel \textbf{Tera Term}. Sélectionner, dans la partie \textbf{Série}, le port de communication correspondant à la carte Nucléo (STM32...).
+\Manip Lancer le logiciel \textbf{Tera Term}. Sélectionner, dans la partie \textbf{Série}, le port de \\ communication correspondant à la carte Nucléo (STM32...).
 
 \Manip Sur le logiciel \textbf{Tera Term}, changer la vitesse de transfert à 9600 bauds.
 
@@ -572,7 +574,7 @@ On se propose d'étudier le cas des trames des commandes 'A' et 'D'.
 
 \Manip Télécharger le fichier \textsl{test\_version\_a\_d.bin} (dans les ressources du TP sur le site du LEnsE). Copier-le dans la carte Nucléo de la maquette.
 
-\Quest A l'aide du code embarqué dans la maquette fourni dans le fichier \textsl{test\_version\_a\_d.cpp} (dans les ressources du TP sur le site du LEnsE), déterminer la vitesse de transfert à utiliser dans ce cas.
+\Quest A l'aide du code embarqué dans la maquette fourni dans le fichier \\ \textsl{test\_version\_a\_d.cpp} (dans les ressources du TP sur le site du LEnsE), déterminer la vitesse de transfert à utiliser dans ce cas.
 
 \medskip
 
@@ -649,8 +651,7 @@ On se propose d'étudier le script \textsl{split\_char.py}
 
 \Manip Tester et valider votre premier script. Afficher les données recueillies.
 
-\medskip
-
+\newpage
 \subsection{Amélioration du script}
 
 On souhaiterait proposer à l'utilisateur final la possibilité de saisir les angles de départ, d'arrivée et le pas d'acquisition, de lancer l'acquisition et d'afficher les données recueillies.
@@ -694,7 +695,7 @@ Faire valider votre application par un$\cdot$e encadrant$\cdot$e.
 
 \medskip
 
-\textbf{\Large Protocole pour l'utilisation de la LED de puissance}
+\textbf{\large Protocole pour l'utilisation de la LED de puissance}
 
 \medskip
 
@@ -702,16 +703,12 @@ On utilisera une \textbf{alimentation stabilisée} avec les réglages fins pour 
 
 \bigskip
 
-\begin{large}
-
 \begin{enumerate}
 	\item Régler le courant maximal fourni par l'alimentation à \textbf{0 A}.
 	\item Régler la tension de sortie de la source à environ \textbf{3 V}.
 	\item Connecter la LED : cathode sur la borne moins, anode sur la borne plus.
 	\item Augmenter lentement le courant maximal (avec le potentiomètre fin) jusqu'à la valeur souhaitée.
 \end{enumerate}
-
-\end{large}
 
 
 \noindent \rule{\linewidth}{1pt}
@@ -793,32 +790,37 @@ Semestre 6
 \hline 
 \textsc{!P?} & Validation du positionnement à 0° & \textsc{!P;} \\ 
 \hline 
-\textsc{!A:value?} & Transmission de l'angle de départ souhaité pour le diagramme & \textsc{!A:value;} \\ 
- &  valeur entière en degré &  \\
- & \textit{Si angle non compris entre -90 et 90} & \textsc{value}$ = -100$ \\ 
+\textsc{!A:value?} & Transmission de l'angle de départ souhaité & \textsc{!A:value;} \\ 
+ &  pour le diagramme & \\ 
+ &  \textsc{value} : valeur entière en degré &  \\
+\textit{ERREUR} & \textit{Si \textsc{value} non compris entre -90 et 90} & \textsc{value}$ = -100$ \\ 
 \hline 
-\textsc{!B:value?} & Transmission de l'angle final souhaité pour le diagramme & \textsc{!B:value;} \\ 
- &  valeur entière en degré &  \\ 
- & \textit{Si angle non compris entre -90 et 90} & \textsc{value}$ = -100$ \\
+\textsc{!B:value?} & Transmission de l'angle final souhaité & \textsc{!B:value;} \\ 
+ &  pour le diagramme & \\ 
+ &  \textsc{value} : valeur entière en degré &  \\ 
+\textit{ERREUR} & \textit{Si \textsc{value} non compris entre -90 et 90} & \textsc{value}$ = -100$ \\
 \hline 
-\textsc{!C:value?} & Transmission du pas angulaire souhaité pour le diagramme & \textsc{!C:value;} \\ 
- &  valeur entière en degré &  \\ 
- & \textit{Si angle non compris entre -90 et 90} & \textsc{value}$ = -100$ \\
+\textsc{!C:value?} & Transmission du pas angulaire souhaité & \textsc{!C:value;} \\ 
+ &  pour le diagramme & \\ 
+ & \textsc{value} : valeur entière en degré &  \\ 
+\textit{ERREUR} & \textit{Si \textsc{value} non compris entre -90 et 90} & \textsc{value}$ = -100$ \\
 \hline 
 \textsc{!S?} & Lancement de l'acquisition & \textsc{!S:nb;} \\ 
- &  nb est le nombre d'échantillons qui seront acquis par la carte &  \\ 
- & \textit{Si les angles fournis sont non compatibles} & \textsc{nb}$ = 0$ \\
+ & \textsc{nb} :  nombre d'échantillons qui seront &  \\
+ & acquis par la carte &  \\ 
+\textit{ERREUR} & \textit{Si les angles fournis sont non compatibles} & \textsc{nb}$ = 0$ \\
 \hline 
 \textsc{!E?} & Test de fin de l'acquisition & \textsc{!E:Y/N;} \\
  &  (Y)es or (N)o &  \\  
 \hline 
 \textsc{!D:index?} & Demande de récupération d'une donnée & \textsc{!D:index:value;} \\
- &  index correspond au numéro de l'échantillon souhaité &  \\  
- &  value correspond à la valeur de l'échantillon souhaité &  \\  
+ &  \textsc{index} :   numéro de l'échantillon souhaité &  \\  
+ &  \textsc{value} :   valeur de l'échantillon souhaité &  \\  
 \hline 
 \textsc{!Z:angle?} & Demande de récupération d'une donnée & \textsc{!Z:angle:value;} \\
- &  angle correspond à l'angle voulu pour la mesure &  \\  
- &  value correspond à la valeur de l'échantillon souhaité &  \\  
+ &  \textsc{angle} :  angle voulu pour la mesure &  \\  
+ &  \textsc{nb} :  valeur de l'échantillon souhaité &  \\  
+\textit{ERREUR} & \textit{Si \textsc{angle} non compris entre -90 et 90} & \textsc{value}$ = -100$ \\ 
 \hline 
 \end{tabular} 
 
@@ -861,6 +863,8 @@ Semestre 6
 % Ressources
 \titleformat{\section}
   {\null}{}{0pt}{}
+  
+\pagestyle{empty}
 
 
 \includepdf[pages=1, landscape=true, pagecommand={\section{\texorpdfstring{\hspace{-1em}}{Schéma Carte Rayonnement}}}\label{doc:robot_schematic}]{ressources/Rayonnement_L476RG_sch.pdf}

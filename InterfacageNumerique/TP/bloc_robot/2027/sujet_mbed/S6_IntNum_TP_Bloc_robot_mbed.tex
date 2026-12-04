@@ -131,7 +131,7 @@ Semestre 6
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%    A A V
 
-{\large À l'issue des séances de TP concernant le \textbf{bloc de robotique}, les étudiant$\cdot$es seront capables de :}
+À l'issue des séances de TP concernant le \textbf{bloc de robotique}, les étudiant$\cdot$es seront capables de :
 
 \medskip
 
@@ -189,7 +189,7 @@ Vous aurez à votre disposition une \textbf{maquette} basée sur un robot Joy-It
 
 \subsection{Séances 3 et 4 - Asservissement de position et évitement d'obstacles}
 
-Ces deux dernières séances seront consacrées au pilotage du robot pour lui permettre de \textbf{suivre une ligne} et de \textbf{contourner des obstacles} qu'il rencontre sur son chemin (en intégrant un asservissement de position pour contrôler ses mouvements lors du contournement d'un obstacle).
+Ces deux dernières séances seront consacrées au pilotage du robot pour lui permettre de \textbf{suivre une ligne} et de \textbf{contourner des obstacles} qu'il rencontre sur son chemin (en intégrant un asservissement de position pour contrôler ses mouvements lors du \\ contournement d'un obstacle).
 
 Les étapes possibles sont les suivantes :
 
@@ -203,12 +203,13 @@ Les étapes possibles sont les suivantes :
 \end{description}
 
 
+\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%    DISC
 
 \section{DISC / Accumulation de preuves}
 
-Nous vous rappelons également que l'un des livrables final de ce module est un \textbf{Document Individuel de Suivi de Compétences} qui devra revendiquer votre progression dans l'acquisition des compétences suivantes :
+Nous vous rappelons également que l'un des livrables final de ce module est un \\ \textbf{Document Individuel de Suivi de Compétences} qui devra revendiquer votre progression dans l'acquisition des compétences suivantes :
 
 \begin{itemize}
 	\item C4 – Valider une solution technologique
@@ -230,7 +231,7 @@ Vous devrez donc tout au long des séances de TP :
 
 \section{Ressources}
 
-Un exemple de base (en version archivée et pré-compilée) est disponible au téléchargement ici : 
+Un exemple de base (en version archivée) est disponible au téléchargement : 
 
 \href{https://lense.institutoptique.fr/ressources/mbed/hello-L476RG_pre.zip}{https://lense.institutoptique.fr/ressources/mbed/hello-L476RG\_pre.zip}
 
@@ -441,7 +442,7 @@ Maquette & \textbf{Nucléo} & Type & Description \\
 
 \vfill
 
-Un \textbf{exemple de base} (en version archivée et pré-compilée - pour Keil uVision) est disponible au téléchargement ici : 
+Un \textbf{exemple de base} (en version archivée) est disponible au téléchargement : 
 
 \href{https://lense.institutoptique.fr/ressources/mbed/hello-L476RG_pre.zip}{https://lense.institutoptique.fr/ressources/mbed/hello-L476RG\_pre.zip}
 
@@ -571,7 +572,7 @@ En effet, les systèmes mécaniques, que sont les moteurs, ont des \textbf{const
 %%%%%%%%%%%%%    Etape 8
 \section{Etape 9 / Acquérir des données des capteurs de ligne}
 
-Les \textbf{capteurs de ligne} utilisés sur cette plateforme sont des \textbf{capteurs optiques}. Une \textbf{LED infrarouge} émet un signal vers le bas du robot qui est ensuite réfléchie plus ou moins fortement par le matériau présent au sol. Cette réflexion est alors captée par une \textbf{photodiode} ou un phototransistor.
+Les \textbf{capteurs de ligne} utilisés sur cette plateforme sont des \textbf{capteurs optiques}. Une \textbf{LED infrarouge} émet un signal vers le bas du robot qui est ensuite réfléchie plus ou moins fortement par le matériau présent au sol. Cette réflexion est alors captée par une \\ \textbf{photodiode} ou un phototransistor.
 
 \begin{center}
 	\includegraphics[width=0.6\textwidth]{images/capteur_ligne_gedgayblog.png}
@@ -585,7 +586,7 @@ Un comparateur est ensuite ajouté en sortie pour transmettre uniquement un sign
 
 \Manip A partir du programme de base, modifier le code principal pour paramétrer les broches des \textbf{capteurs de ligne} en entrée d'interruption (\textsc{Line\_L}, \textsc{Line\_C} et \textsc{Line\_R}).
 
-\Manip Ajouter une fonction d'interruption, exécutée lors de l'activation d'un des capteurs de ligne, permettant de stocker l'état des 3 capteurs dans 3 variables indépendantes (booléennes par exemple) et d'afficher leur valeur sur la console.
+\Manip Ajouter une fonction d'interruption, exécutée lors de l'activation d'un des capteurs de ligne, permettant de stocker l'état des 3 capteurs dans 3 variables \\ indépendantes (booléennes par exemple) et d'afficher leur valeur sur la console.
 
 \Manip Tester votre programme à l'aide d'une feuille blanche contenant une ligne noire de largeur 2 à 3 cm (ou d'un morceau de piste).
 

@@ -127,21 +127,17 @@ Elle a pour but de \textbf{prendre des décisions automatiques} (ou aider l'êtr
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%    A A V
 
-À la fin des 2 séances autour de la \textbf{Vision Industrielle}, les étudiant$\cdot$es seront capable de :
-
-\begin{itemize}
-	\item Réaliser un prototype d'inspection ou de mesure simple (tri d'objets)
-\end{itemize}
+À la fin des 2 séances autour de la \textbf{Vision Industrielle}, les étudiant$\cdot$es seront capable de \textbf{réaliser un prototype d'inspection} ou de mesure simple (tri d'objets), basé sur un système de vision industrielle.
 
 
 \newpage
 \section{Au semestre 5...}
 
-A travers un TP, vous avez pris en main un \textbf{banc de Vision industrielle}, incluant : une caméra, un objectif, un éclairage et une interface de pilotage. Vous avez pu \textbf{observer l'impact} de l'ensemble de ces éléments \textbf{sur l'image finale} : temps d'intégration, uniformité de l'éclairage, contraste entre les objets...
+A travers un premier TP, vous avez pris en main un \textbf{banc de Vision industrielle}, incluant : une caméra, un objectif, un éclairage et une interface de pilotage. Vous avez pu \textbf{observer l'impact} de l'ensemble de ces éléments \textbf{sur l'image finale} : temps d'intégration, uniformité de l'éclairage, contraste entre les objets...
 
 \medskip
 
-Dans un second TP, vous avez pu \textbf{appréhender les premières briques de traitement d'image} (via la bibliothèque OpenCV) : données d'une image numérique, histogramme, flou dans une image, opérations d'ouverture/fermeture... Ces étapes sont essentielles pour \textbf{préparer l'image à la segmentation et la classification} des objets qu'elle contient.
+Dans un second TP, vous avez pu \textbf{appréhender les premières briques de traitement d'image} (via la bibliothèque OpenCV) : données d'une image numérique, histogramme, flou dans une image, opérations d'ouverture/fermeture... Ces étapes sont essentielles pour \textbf{préparer l'image à la segmentation et à la classification} des objets qu'elle contient.
 
 \medskip
 
@@ -163,7 +159,7 @@ Lors de ce semestre, en deux séances, vous allez \textbf{mettre en place deux s
 
 \section{Ressources}
 
-Un \textbf{fichier archivé}, nommé \_STEP\_BY\_STEP\_S6.ZIP, regroupant l'ensemble des codes à tester au cours de la séance de découverte d'OpenCV, ainsi que les images à traiter, est à téléchargé sur le site du LEnsE : 
+Un \textbf{fichier archivé}, nommé \_STEP\_BY\_STEP\_S6.ZIP, regroupant l'ensemble des codes à tester au cours de ces séances, ainsi que les images à traiter, est à téléchargé sur le site du LEnsE : 
 
 \textbf{Année / Première Année / Interfaçage Numérique S6 / Bloc 2 – Vision Industrielle / Ressources}
 
@@ -179,7 +175,7 @@ Un \textbf{fichier archivé}, nommé \_STEP\_BY\_STEP\_S6.ZIP, regroupant l'ense
 
 \section{Accumulation de preuves / Méthode de travail}
 
-Les différents algorithmes que vous serez amenés à modifier ou créer, pourront vous resservir dans d'autres projets. Nous vous conseillons donc fortement de les \textbf{sauvegarder} précieusement et de les \textbf{commenter} autant que possible afin de retrouver rapidement les principes mis en jeu derrière les fonctionnalités de OpenCV.
+Les différents algorithmes que vous serez amenés à modifier ou créer, pourront vous resservir dans d'autres projets. Nous vous conseillons donc fortement de les \textbf{sauvegarder} précieusement et de les \textbf{commenter} autant que possible afin de retrouver rapidement les principes mis en jeu derrière les fonctionnalités qui vous sont proposées.
 
 \medskip
 
@@ -412,7 +408,7 @@ print(f"Total Time : {(end - start)*1000:.2f} ms")
 
 \Quest Que fait-il de plus que le précédent ?
 
-\noindent \rule{\linewidth}{1pt}
+\newpage
 
 \Manip A partir des scripts précédents (également ceux étudiés en section A) et des différentes observations effectuées dans la section B, mettre en place un script qui, à partir du flux de la caméra :
 
@@ -429,6 +425,11 @@ print(f"Total Time : {(end - start)*1000:.2f} ms")
 \medskip
 
 \Quest Est-il facile de déterminer la couleur d'un objet par cette méthode ?
+
+\begin{mdframed}[style=sidebar,frametitle={}]
+\large
+Faire valider votre application par un$\cdot$e encadrant$\cdot$e.
+\end{mdframed}
 
 
 \newpage
@@ -509,10 +510,6 @@ Contrairement à l'espace RVB, HSV est conçu pour se rapprocher de la perceptio
 	\end{enumerate}
 
 \textit{On ne placera dans un premier temps qu'un seul cube de couleur sous la caméra.}
-
-\medskip	
-	
-\Quest Faire valider votre système ainsi que ces performances.
 
 
 \noindent \rule{\linewidth}{1pt}
