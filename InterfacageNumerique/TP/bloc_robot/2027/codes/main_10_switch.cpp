@@ -33,7 +33,7 @@ void test_line(bool line_L, bool line_C, bool line_R){
 	capt_L = line_L;
 	capt_C = line_C;
 	capt_R = line_R;
-	int position_line = (capt_L << 2) + (capt_C << 1) + capt_R;
+	int position_line = (capt_L << 2) + (capt_C << 1) + (capt_R << 0);
 	printf("%d / %d / %d  ==  %d\r\n", capt_L, capt_C, capt_R, position_line);
 	
 	switch(position_line){
