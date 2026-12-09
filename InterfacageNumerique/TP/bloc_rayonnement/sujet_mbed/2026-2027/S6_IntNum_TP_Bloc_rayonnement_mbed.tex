@@ -176,16 +176,9 @@ Vous aurez à votre disposition une \textbf{maquette} permettant la mise en mouv
 
 \section{Déroulement du bloc}
 
-\subsection{Séance 1 / Prise en main de la maquette et du protocole}
-
 	\begin{description}
 		\item[Etape A] Etude de la maquette et du protocole
 		\item[Etape B] Liaison série et python
-	\end{description}
-
-\subsection{Séance 2 / Mise en place de l'application d'acquisition}
-
-	\begin{description}
 		\item[Etape C] Application d'acquisition en Python
 		\item[Etape D] Essai sur une LED de puissance
 	\end{description}
@@ -194,6 +187,12 @@ Vous aurez à votre disposition une \textbf{maquette} permettant la mise en mouv
 
 \textit{Selon le temps restant, il sera possible d'intégrer les fonctions écrites en Python dans une interface graphique, dont la structure de base est fournie.}
 
+\medskip
+
+\textit{Les 4 étapes citées précédemment s'étalent sur les deux séances de TP.}
+
+
+\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%    DISC
 
@@ -235,29 +234,29 @@ Des fichiers binaires, des codes en C++ et des scripts en Python sont à téléc
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%    Séance 1 détaillée
 
-\begin{minipage}[c]{.25\linewidth}
-	\includegraphics[width=4cm]{images/Logo-LEnsE.png}
-\end{minipage} \hfill
-\begin{minipage}[c]{.4\linewidth}
-
-\begin{center}
-\vspace{0.3cm}
-{\Large \textsc{Interfaçage Numérique}}
-
-\medskip
-
-6N-047-SCI \qquad \textbf{\large Bloc Rayonnement}
-
-\end{center}
-\end{minipage}\hfill
-
-\vspace{0.5cm}
-
-\noindent \rule{\linewidth}{1pt}
-
-{\noindent\Large \rule[-7pt]{0pt}{30pt} Séance 1 / Prise en main de la maquette et du protocole} 
-
-\noindent \rule{\linewidth}{1pt}
+%\begin{minipage}[c]{.25\linewidth}
+%	\includegraphics[width=4cm]{images/Logo-LEnsE.png}
+%\end{minipage} \hfill
+%\begin{minipage}[c]{.4\linewidth}
+%
+%\begin{center}
+%\vspace{0.3cm}
+%{\Large \textsc{Interfaçage Numérique}}
+%
+%\medskip
+%
+%6N-047-SCI \qquad \textbf{\large Bloc Rayonnement}
+%
+%\end{center}
+%\end{minipage}\hfill
+%
+%\vspace{0.5cm}
+%
+%\noindent \rule{\linewidth}{1pt}
+%
+%{\noindent\Large \rule[-7pt]{0pt}{30pt} Séance 1 / Prise en main de la maquette et du protocole} 
+%
+%\noindent \rule{\linewidth}{1pt}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -699,37 +698,42 @@ On se propose d'étudier le script \textsl{split\_char.py}
 
 \cleardoublepage
 \strut % empty page
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%    Séance 2 détaillée
-
-\begin{minipage}[c]{.25\linewidth}
-	\includegraphics[width=4cm]{images/Logo-LEnsE.png}
-\end{minipage} \hfill
-\begin{minipage}[c]{.4\linewidth}
-
-\begin{center}
-\vspace{0.3cm}
-{\Large \textsc{Interfaçage Numérique}}
-
-\medskip
-
-6N-047-SCI \qquad \textbf{\large Bloc Rayonnement}
-
-\end{center}
-\end{minipage}\hfill
-
-\vspace{0.5cm}
-
-\noindent \rule{\linewidth}{1pt}
-
-{\noindent\Large \rule[-7pt]{0pt}{30pt} Séance 2 /  Mise en place de l'application d'acquisition} 
-
-\noindent \rule{\linewidth}{1pt}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%    Séance 2 détaillée
+%
+%\begin{minipage}[c]{.25\linewidth}
+%	\includegraphics[width=4cm]{images/Logo-LEnsE.png}
+%\end{minipage} \hfill
+%\begin{minipage}[c]{.4\linewidth}
+%
+%\begin{center}
+%\vspace{0.3cm}
+%{\Large \textsc{Interfaçage Numérique}}
+%
+%\medskip
+%
+%6N-047-SCI \qquad \textbf{\large Bloc Rayonnement}
+%
+%\end{center}
+%\end{minipage}\hfill
+%
+%\vspace{0.5cm}
+%
+%\noindent \rule{\linewidth}{1pt}
+%
+%{\noindent\Large \rule[-7pt]{0pt}{30pt} Séance 2 /  Mise en place de l'application d'acquisition} 
+%
+%\noindent \rule{\linewidth}{1pt}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%    Etape C
 \section{Etape C / Application d'acquisition en Python}
+
+\begin{mdframed}[style=sidebar,frametitle={}]
+\large
+Cette étape nécessite le téléversement du fichier \textsl{diag\_irrad\_final.bin} \\ dans la carte Nucléo du système.
+\end{mdframed}
 
 
 \subsection{Algorithme / Structure de base}
@@ -903,14 +907,16 @@ Semestre 6
  & acquis par la carte &  \\ 
 \textit{ERREUR} & \textit{Si les angles fournis sont non compatibles} & \textsc{nb}$ = 0$ \\
 \hline 
-\textsc{!E?} & Test de fin de l'acquisition & \textsc{!E:Y/N;} \\
+\textsc{!E?} & En cours d'acquisition (test) & \textsc{!E:Y/N;} \\
  &  (Y)es or (N)o &  \\  
 \hline 
-\textsc{!D:index?} & Demande de récupération d'une donnée & \textsc{!D:index:value;} \\
+\textsc{!D:index?} & Récupération d'une donnée enregistrée & \textsc{!D:index:value;} \\
+ & par la commande S & \\
  &  \textsc{index} :   numéro de l'échantillon souhaité &  \\  
  &  \textsc{value} :   valeur de l'échantillon souhaité &  \\  
 \hline 
-\textsc{!Z:angle?} & Demande de récupération d'une donnée & \textsc{!Z:angle:value;} \\
+\hline 
+\textsc{!Z:angle?} & Récupération d'une donnée "instantanée" & \textsc{!Z:angle:value;} \\
  &  \textsc{angle} :  angle voulu pour la mesure &  \\  
  &  \textsc{nb} :  valeur de l'échantillon souhaité &  \\  
 \textit{ERREUR} & \textit{Si \textsc{angle} non compris entre -90 et 90} & \textsc{value}$ = -100$ \\ 
