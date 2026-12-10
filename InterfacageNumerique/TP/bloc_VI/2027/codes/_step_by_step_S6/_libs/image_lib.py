@@ -4,8 +4,7 @@ from lensepy.utils.images import get_screen_size
 
 DISPLAY_RATIO = 0.8
 
-def display_image(image, disp_ratio=DISPLAY_RATIO):
-    height, width = get_screen_size()
+def display_image(image, height, width, disp_ratio=DISPLAY_RATIO):
     # --- Image display ---
     max_w = int(width * disp_ratio)
     max_h = int(height * disp_ratio)

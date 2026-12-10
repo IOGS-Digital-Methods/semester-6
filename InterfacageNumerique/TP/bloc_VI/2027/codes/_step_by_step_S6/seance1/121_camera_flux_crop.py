@@ -17,6 +17,7 @@ crop_w, crop_h = 200, 400
 
 def main():
     # ---
+    height, width = get_screen_size()
     mode = 'z'
 
     camera = init_camera(expo=4000)
@@ -34,7 +35,7 @@ def main():
 
 
         # --- Image display ---
-        image_disp, scale = display_image(frame8)
+        image_disp, scale = display_image(frame8, height, width)
         cv2.imshow("Flux Basler a2A1920", image_disp)
 
         cv2.imshow("Flux Basler / CROP", img_crop)

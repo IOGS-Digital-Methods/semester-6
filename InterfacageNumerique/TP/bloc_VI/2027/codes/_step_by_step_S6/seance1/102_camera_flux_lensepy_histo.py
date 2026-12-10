@@ -10,9 +10,11 @@ import cv2
 import numpy as np
 from camera_lib import init_camera, convert_image, COLOR_MODE, EXPOSURE_TIME
 from image_lib import display_image, generate_histogram
+from lensepy.utils.images import get_screen_size
 
 def main():
     # ---
+    height, width = get_screen_size()
     mode = 'z'
 
     camera = init_camera(expo=1000)
@@ -26,7 +28,7 @@ def main():
         frame8 = convert_image(frame_raw, COLOR_MODE)
         
         # --- Image display ---
-        image_disp, scale = display_image(frame8)
+        image_disp, scale = display_image(frame8, height, width)
         cv2.imshow("Flux Basler a2A1920", image_disp)
         
         # --- Histogram ---

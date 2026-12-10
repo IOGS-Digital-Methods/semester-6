@@ -14,6 +14,7 @@ from form_detection import (
 	detect_contours, display_contours_dict, 
 	get_masks_contours_dict, detect_shape, sort_square
 )
+from lensepy.utils.images import get_screen_size
 
 # Parameters
 crop_x, crop_y = 300, 200
@@ -22,6 +23,7 @@ crop_w, crop_h = 500, 600
 
 def main():
 	# ---
+    height, width = get_screen_size()
 	mode = 'z'
 	MIN_AREA = 1000
 	APPROX_FACTOR = 0.01
@@ -47,7 +49,7 @@ def main():
 		cv2.rectangle(frame8, (crop_x, crop_y), (crop_x + crop_w, crop_y + crop_h), (0, 255, 0), 2)
 
 		# --- Image display ---
-		image_disp, scale = display_image(frame8)
+		image_disp, scale = display_image(frame8, height, width)
 
 		# --- Contours detection ---
 		contours, nb_contours = detect_contours(img_thresh)

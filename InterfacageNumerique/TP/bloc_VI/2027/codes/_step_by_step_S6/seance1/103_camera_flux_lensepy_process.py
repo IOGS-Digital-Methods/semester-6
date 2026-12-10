@@ -11,9 +11,11 @@ import numpy as np
 from camera_lib import init_camera, convert_image, COLOR_MODE, EXPOSURE_TIME
 from image_lib import display_image
 import process_lib as pcv
+from lensepy.utils.images import get_screen_size
 
 def main():
     # ---
+    height, width = get_screen_size()
     mode = 'z'
 
     camera = init_camera(expo=1000)
@@ -42,7 +44,7 @@ def main():
             final_output = frame8
         
         # --- Image display ---
-        image_disp, scale = display_image(final_output)
+        image_disp, scale = display_image(final_output, height, width)
         cv2.imshow("Flux Basler a2A1920", image_disp)
 
         # --- Mode management ---
