@@ -10,6 +10,7 @@ import cv2
 import numpy as np
 from camera_lib import init_camera, convert_image, COLOR_MODE, EXPOSURE_TIME
 from image_lib import display_image
+from lensepy.utils.images import get_screen_size
 
 # Parameters
 crop_x, crop_y = 300, 200
